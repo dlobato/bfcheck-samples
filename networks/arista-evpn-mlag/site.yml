@@ -1,0 +1,10 @@
+fail_on: error
+expect_format: ARISTA  # fail if Batfish mistakes a config for another vendor
+
+waivers:
+  - rule: BF302
+    match: 'IP 10\.255\.1\.1 on Loopback1 '
+    reason: leaf1 and leaf2 are an MLAG pair and share one VTEP address.
+  - rule: BF302
+    match: 'IP 10\.1\.10\.1 on Vlan10 '
+    reason: EVPN anycast gateway, the same address on every leaf by design.

@@ -1,0 +1,9 @@
+fail_on: error
+
+waivers:
+  - rule: BF302
+    match: '^ce[1-4] .* on GigabitEthernet0/1 '
+    reason: Customers red and blue use the same addresses; the MPLS VPN keeps them apart.
+  - rule: BF305
+    match: '^ce[23] .*BGP router ID 12\.1\.1\.2 '
+    reason: CE2 and CE3 belong to different customers and never exchange routes.

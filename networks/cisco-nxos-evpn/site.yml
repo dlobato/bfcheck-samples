@@ -1,0 +1,2 @@
+fail_on: error
+expect_format: CISCO_NX  # fail if Batfish mistakes a config for another vendor

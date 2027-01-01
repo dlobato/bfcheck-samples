@@ -1,0 +1,37 @@
+name: bfcheck
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Image to run, for example one built with another Batfish version
+        default: ghcr.io/dlobato/bfcheck:latest
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  networks:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: echo "names=$(ls networks | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  check:
+    needs: networks
+    name: ${{ matrix.network }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        network: ${{ fromJSON(needs.networks.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dlobato/bfcheck@main
+        with:
+          snapshot: networks/${{ matrix.network }}
+          site: networks/${{ matrix.network }}/site.yml
+          image: ${{ inputs.image || 'ghcr.io/dlobato/bfcheck:latest' }}
