@@ -14,12 +14,13 @@ examples and are meant to stay open:
 | Interface descriptions added | Passes: every line moved, nothing is reported as new |
 | One wrong digit in a BGP neighbour address | Fails: the typo, and the session it breaks on a spine the change never touched |
 | Misspelled policy name on Junos | Fails: same rules, another vendor |
+| Customer AS number changed, on both ends | Fails: every line is valid and every session stays up, but two leaves lose the route |
 
 ## Networks
 
 | Network | Devices | Shows | Source lab |
 |---|---|---|---|
-| [arista-evpn-mlag](networks/arista-evpn-mlag) | 6 EOS | EVPN fabric with an MLAG pair; shared addresses waived | `eos_evpn_type5_mlag` |
+| [arista-evpn-mlag](networks/arista-evpn-mlag) | 6 EOS | EVPN fabric with an MLAG pair; shared addresses waived; flows that must and must not get through | `eos_evpn_type5_mlag` |
 | [juniper-evpn](networks/juniper-evpn) | 6 Junos | Two existing errors, which do not block pull requests | `junos_evpn_type5` |
 | [cisco-iosxr-mpls-vpn](networks/cisco-iosxr-mpls-vpn) | 5 IOS-XR, 4 IOS | MPLS VPN with overlapping customers; PE3 reuses PE2's BGP router ID | `cisco_xr_ios_vpnv4` |
 | [cisco-nxos-evpn](networks/cisco-nxos-evpn) | 2 NX-OS | EVPN with L3 VNIs | `nxos_evpn_l3vni` |

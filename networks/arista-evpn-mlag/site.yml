@@ -8,3 +8,7 @@ waivers:
   - rule: BF302
     match: 'IP 10\.1\.10\.1 on Vlan10 '
     reason: EVPN anycast gateway, the same address on every leaf by design.
+
+flows:
+  - {from: "leaf1[Vlan10]", to: 10.9.0.1, expect: success}       # RED hosts reach the customer router
+  - {from: "leaf3[Loopback102]", to: 10.1.0.0/16, expect: fail}  # BLUE must not reach RED
