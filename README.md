@@ -1,12 +1,13 @@
-# bfcheck-samples
+# batfish-review-samples
 
 Sample networks from several vendors, checked on every pull request by
-[bfcheck](https://github.com/dlobato/bfcheck), a static checker for network
-configs built on [Batfish](https://github.com/batfish/batfish).
+[batfish-review](https://github.com/dlobato/batfish-review), built on
+[Batfish](https://github.com/batfish/batfish): bfcheck fails the pull request on
+new mistakes, and bfdiff reports what the change does to the network.
 
 ## Start with the pull requests
 
-The [open pull requests](https://github.com/dlobato/bfcheck-samples/pulls) are
+The [open pull requests](https://github.com/dlobato/batfish-review-samples/pulls) are
 examples and are meant to stay open:
 
 | Example | Result |
@@ -37,11 +38,11 @@ network, add a folder; the workflow finds it.
 ## Run one yourself
 
 ```bash
-docker run --rm -v "$PWD:/repo:ro" ghcr.io/dlobato/bfcheck networks/juniper-evpn
+docker run --rm -v "$PWD:/repo:ro" ghcr.io/dlobato/batfish-review bfcheck networks/juniper-evpn
 ```
 
 To try another Batfish version, start the
-[workflow](https://github.com/dlobato/bfcheck-samples/actions/workflows/check.yml)
+[workflow](https://github.com/dlobato/batfish-review-samples/actions/workflows/check.yml)
 by hand with a different image.
 
 ## Credits

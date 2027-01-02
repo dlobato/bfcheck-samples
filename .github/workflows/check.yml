@@ -1,4 +1,4 @@
-name: bfcheck
+name: batfish-review
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
     inputs:
       image:
         description: Image to run, for example one built with another Batfish version
-        default: ghcr.io/dlobato/bfcheck:latest
+        default: ghcr.io/dlobato/batfish-review:latest
 permissions:
   contents: read
   security-events: write
@@ -30,8 +30,8 @@ jobs:
         network: ${{ fromJSON(needs.networks.outputs.names) }}
     steps:
       - uses: actions/checkout@v7
-      - uses: dlobato/bfcheck@main
+      - uses: dlobato/batfish-review@main
         with:
           snapshot: networks/${{ matrix.network }}
           site: networks/${{ matrix.network }}/site.yml
-          image: ${{ inputs.image || 'ghcr.io/dlobato/bfcheck:latest' }}
+          image: ${{ inputs.image || 'ghcr.io/dlobato/batfish-review:latest' }}
