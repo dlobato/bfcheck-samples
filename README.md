@@ -10,12 +10,15 @@ new mistakes, and bfdiff comments on what the change does to the network.
 The [open pull requests](https://github.com/dlobato/batfish-review-samples/pulls) are
 examples and are meant to stay open:
 
-| Example | Result |
-|---|---|
-| Interface descriptions added | Passes: every line moved, nothing is reported as new |
-| One wrong digit in a BGP neighbour address | Fails: the typo, and the session it breaks on a spine the change never touched |
-| Misspelled policy name on Junos | Fails: same rules, another vendor |
-| Customer AS number changed, on both ends | Fails: every line is valid and every session stays up, but two leaves lose the route |
+| Example | bfcheck | bfdiff |
+|---|---|---|
+| [Interface descriptions added](https://github.com/dlobato/batfish-review-samples/pull/1) | Passes: every line moved, nothing is reported as new | No change |
+| [One wrong digit in a BGP neighbour address](https://github.com/dlobato/batfish-review-samples/pull/2) | Fails: the typo, and the session it breaks on a spine the change never touched | One session down, several routes left with one path instead of two |
+| [Misspelled policy name on Junos](https://github.com/dlobato/batfish-review-samples/pull/3) | Fails: same rules, another vendor | No change: only bfcheck catches this one |
+| [Customer AS number changed, on both ends](https://github.com/dlobato/batfish-review-samples/pull/4) | Fails: every line is valid and every session stays up, but traffic to the customer no longer arrives | Two leaves and the customer router lose routes |
+
+bfdiff comments on the pull request when the change makes a difference to the
+network.
 
 ## Networks
 
