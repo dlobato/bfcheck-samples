@@ -3,7 +3,7 @@
 Sample networks from several vendors, checked on every pull request by
 [batfish-review](https://github.com/dlobato/batfish-review), built on
 [Batfish](https://github.com/batfish/batfish): bfcheck fails the pull request on
-new mistakes, and bfdiff reports what the change does to the network.
+new mistakes, and bfdiff comments on what the change does to the network.
 
 ## Start with the pull requests
 
