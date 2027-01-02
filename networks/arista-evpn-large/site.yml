@@ -1,0 +1,9 @@
+fail_on: error
+expect_format: ARISTA  # fail if Batfish mistakes a config for another vendor
+
+prep:
+  eos: true  # these configs have no header that tells Batfish they are EOS
+
+flows:
+  - {from: "leaf01[Vlan11]", to: 10.124.1.1, expect: success}     # RED hosts reach each other across the fabric
+  - {from: "leaf01[Vlan21]", to: 10.124.1.0/24, expect: fail}     # BLUE must not reach RED
